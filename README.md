@@ -5,16 +5,7 @@
 
 ---
 ### Active Prompt Token Growth Across Turns
-![lbohali Benchmarks — 35B MoE @ 60K Context Window](bench.jpg)
-```mermaid
-xychart-beta
-    title "Active Prompt Tokens Sent to GPU per Turn (60K Session)"
-    x-axis ["Turn 1 (Dump)", "Turn 2 (Follow-up)", "Turn 3 (Iteration)", "Turn 4 (Edit)"]
-    y-axis "Tokens Processed by GPU" 0 --> 55000
-    line "Raw Qwen 4 (Direct)" [16384, 24500, 36000, 48000]
-    line "Qwen 4 + lbohali" [16384, 650, 720, 680]
-```
-
+![lbohali Benchmarks](bench.jpg)
 ## End-to-End Setup Workflow
 
 ```text
