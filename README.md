@@ -20,7 +20,7 @@
 
 | STEP 2: Start Your Model Server (Port 8080)                             |
 |  * Launch Strata / llama.cpp server exposing an OpenAI-compatible API   |
-|  * Example Endpoint: http://127.0.0                           |
+|  * Example Endpoint: http://localhost:8080/v1               |
 +------------------------------------+------------------------------------+
                                      |
                                      v
@@ -28,7 +28,7 @@
 
 | STEP 3: Start lbohali Middleware (Port 8085)                            |
 |  * Run start_windows.bat (or python lbohali.py)                         |
-|  * Open http://127.0.0 in your browser & paste your Step 2 URL  |
+|  * Open http://localhost:8085/in your browser & paste your Step 2 URL   |
 |  * lbohali stores long history in SQLite & prunes bloated prompts       |
 +------------------------------------+------------------------------------+
                                      |
@@ -37,7 +37,7 @@
 
 | STEP 4: Connect Your Chat UI to lbohali (Port 8085)                     |
 |  * Open LM Studio / Open WebUI / Cline                                  |
-|  * Set Custom OpenAI Base URL to: http://127.0.0              |
+|  * Set Custom OpenAI Base URL to: http://localhost:8085/v1              |
 +-------------------------------------------------------------------------+
 ```
 
@@ -46,7 +46,7 @@
 ## Quickstart (30 Seconds)
 
 ### 1. Start Your Model Server
-Launch your Strata, `llama.cpp`, or Ollama server first (for example on `http://127.0.0`).
+Launch your Strata, `llama.cpp`, or Ollama server first (for example on `http://localhost:8080/v1`).
 
 ### 2. Launch `lbohali`
 * **Windows:** Double-click `start_windows.bat`
@@ -58,20 +58,20 @@ python lbohali.py
 ```
 
 ### 3. Configure via Browser UI (No Code Edits Needed)
-Open **http://127.0.0** in your web browser:
-1. Paste your model server URL (e.g. `http://127.0.0`) into **Upstream Model Server URL**.
+Open http://localhost:8085/ in your web browser:
+1. Paste your model server URL (e.g. http://localhost:8080/v1) into Upstream Model Server URL.
 2. Click **Save & Apply Settings** (automatically saved to `lbohali_config.json`).
 
 ### 4. Connect LM Studio / Open WebUI
 Point your client's OpenAI-compatible Base URL to:
 ```text
-http://127.0.0
+http://localhost:8085/v1
 ```
 
 ---
 
 ## Built-In Chat Commands & Web Controls
-You can manage memory either from the **Web Control Panel** (`http://127.0.0`) or directly inside your chat box:
+You can manage memory either from the **Web Control Panel (http://localhost:8085/) or directly inside your chat box:
 * **`/stats`** — Displays stored chunk count, offloaded token totals, and database size.
 * **`/reset`** — Wipes the SQLite memory store clean when switching to a brand-new project.
 
@@ -81,7 +81,7 @@ You can manage memory either from the **Web Control Panel** (`http://127.0.0`) o
 | :--- | :--- | :--- | :--- |
 | `--port` | `LBOHALI_PORT` | `8085` | Port for Web UI & OpenAI Proxy API |
 | `--host` | `LBOHALI_HOST` | `127.0.0.1` | Bind host address (localhost-only by default) |
-| `--backend` | `LBOHALI_BACKEND` | `http://127.0.0` | Upstream OpenAI-compatible LLM URL |
+| `--backend` | `LBOHALI_BACKEND` | `http://localhost:8080/v1` | Upstream OpenAI-compatible LLM URL |
 | `--db` | `LBOHALI_DB` | `lbohali_memory.db` | Path to SQLite database file |
 | `--chunk-size` | `LBOHALI_CHUNK_SIZE` | `2200` | Max characters per stored chunk |
 | `--top-k` | `LBOHALI_TOP_K` | `3` | Number of isolated chunks injected per turn |
