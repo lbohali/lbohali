@@ -6,6 +6,7 @@
 ---
 
 ## End-to-End Setup Workflow
+
 ```text
 +-------------------------------------------------------------------------+
 
@@ -43,8 +44,9 @@
 ---
 
 ## Quickstart (30 Seconds)
+
 ### 1. Start Your Model Server
-Launch your Strata, `llama.cpp`, or Ollama server first (for example on `http://127.0.0{bt}).
+Launch your Strata, `llama.cpp`, or Ollama server first (for example on `http://127.0.0`).
 
 ### 2. Launch `lbohali`
 * **Windows:** Double-click `start_windows.bat`
@@ -57,8 +59,7 @@ python lbohali.py
 
 ### 3. Configure via Browser UI (No Code Edits Needed)
 Open **http://127.0.0** in your web browser:
-
-1. Paste your model server URL (e.g. `http://127.0.0{bt}) into **Upstream Model Server URL**.
+1. Paste your model server URL (e.g. `http://127.0.0`) into **Upstream Model Server URL**.
 2. Click **Save & Apply Settings** (automatically saved to `lbohali_config.json`).
 
 ### 4. Connect LM Studio / Open WebUI
@@ -70,18 +71,17 @@ http://127.0.0
 ---
 
 ## Built-In Chat Commands & Web Controls
-You can manage memory either from the **Web Control Panel** (`http://127.0.0{bt}) or directly inside your chat box:
-
-* **`/stats`** â€” Displays stored chunk count, offloaded token totals, and database size.
-* **`/reset`** â€” Wipes the SQLite memory store clean when switching to a brand-new project.
+You can manage memory either from the **Web Control Panel** (`http://127.0.0`) or directly inside your chat box:
+* **`/stats`** — Displays stored chunk count, offloaded token totals, and database size.
+* **`/reset`** — Wipes the SQLite memory store clean when switching to a brand-new project.
 
 ## CLI Options (Optional)
 
-| **Flag** | **Environment Variable** | **Default** | **Description** |
+| Flag | Environment Variable | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--port` | `LBOHALI_PORT` | `8085` | Port for Web UI & OpenAI Proxy API |
 | `--host` | `LBOHALI_HOST` | `127.0.0.1` | Bind host address (localhost-only by default) |
-| `--backend` | `LBOHALI_BACKEND` | `http://127.0.0{bt} | Upstream OpenAI-compatible LLM URL |
+| `--backend` | `LBOHALI_BACKEND` | `http://127.0.0` | Upstream OpenAI-compatible LLM URL |
 | `--db` | `LBOHALI_DB` | `lbohali_memory.db` | Path to SQLite database file |
 | `--chunk-size` | `LBOHALI_CHUNK_SIZE` | `2200` | Max characters per stored chunk |
 | `--top-k` | `LBOHALI_TOP_K` | `3` | Number of isolated chunks injected per turn |
@@ -93,7 +93,7 @@ pyinstaller --onefile --name lbohali lbohali.py
 ```
 
 ## Credits & Attribution
-* **Project Concept, Testing & Management:** **bohali** â€” conceived the L1/L2 context-pruning architecture, hardware benchmarking, and local LLM workflow design.
+* **Project Concept, Testing & Management:** **lbohali** — conceived the L1/L2 context-pruning architecture, hardware benchmarking, and local LLM workflow design.
 * **Code Implementation:** Written and coded in collaboration with **Google Gemini** (AI assistant).
 
 ## License
