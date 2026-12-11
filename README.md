@@ -4,6 +4,16 @@
 `lbohali` is an OpenAI-compatible proxy that sits transparently between your chat interface (LM Studio, Open WebUI, Cline, SillyTavern) and your local inference engine (Strata, `llama.cpp`, Ollama, vLLM). Instead of letting your conversation history bloat until prompt evaluation slows to a crawl, `lbohali` offloads heavy inputs and past turns to a local SQLite FTS5 database on disk, retrieves only the isolated sections relevant to your current step, and wipes the rest of the active context window.
 
 ---
+### Active Prompt Token Growth Across Turns
+![lbohali Benchmarks — 35B MoE @ 60K Context Window](benchmark.png)
+```mermaid
+xychart-beta
+    title "Active Prompt Tokens Sent to GPU per Turn (60K Session)"
+    x-axis ["Turn 1 (Dump)", "Turn 2 (Follow-up)", "Turn 3 (Iteration)", "Turn 4 (Edit)"]
+    y-axis "Tokens Processed by GPU" 0 --> 55000
+    line "Raw Qwen 4 (Direct)" [16384, 24500, 36000, 48000]
+    line "Qwen 4 + lbohali" [16384, 650, 720, 680]
+```
 
 ## End-to-End Setup Workflow
 
