@@ -5,7 +5,7 @@
 
 ---
 ### Active Prompt Token Growth Across Turns
-![lbohali Benchmarks — 35B MoE @ 60K Context Window](benchmark.png)
+![lbohali Benchmarks — 35B MoE @ 60K Context Window](bench.jpg)
 ```mermaid
 xychart-beta
     title "Active Prompt Tokens Sent to GPU per Turn (60K Session)"
